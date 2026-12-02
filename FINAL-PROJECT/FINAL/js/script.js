@@ -41,6 +41,8 @@ function draw() {
 
 
 
+// FUNCTIONS
+
 function createCard(x, y, value) {
     let newCard = {
         x: x,
@@ -62,3 +64,18 @@ function drawCard(card) {
         rect(card.x, card.y, card.size, card.height);
     pop();
 }
+
+function isInsideCard(card) {
+    let left = card.x - card.w / 2;
+    let right = card.x + card.w / 2;
+    let top = card.y - card.h / 2;
+    let bottom = card.y + card.h / 2;
+    return (mouseX > left && mouseX < right && mouseY > top && mouseY < bottom);
+}
+
+function mousePressed() {
+    for (let card of cards)
+        if (isInsideCard(card) && !card.faceUp) {
+            card.faceUp = true;
+        }
+    }
