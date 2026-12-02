@@ -9,6 +9,7 @@
 "use strict";
 
 let cards = [];
+let images = [];
 
 let firstCard = null;
 let secondCard = null;
@@ -17,17 +18,22 @@ let locked = false;
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(1000, 700);
-  
-    cards.push(createCard(140, 205, "A"));
-    cards.push(createCard(140, 495, "A"));
-    cards.push(createCard(380, 205, "B"));
-    cards.push(createCard(380, 495, "B"));
-    cards.push(createCard(620, 205, "C"));
-    cards.push(createCard(620, 495, "C"));
-    cards.push(createCard(860, 205, "D"));
-    cards.push(createCard(860, 495, "D"));
+
+    images.push(await loadImage("assets/images/Fire_2.svg"));
+    images.push(await loadImage("assets/images/Rain_2.svg"));
+    images.push(await loadImage("assets/images/Wave_2.svg"));
+    images.push(await loadImage("assets/images/Wind_2.svg"));
+
+    cards.push(createCard(140, 205, 0));
+    cards.push(createCard(140, 495, 0));
+    cards.push(createCard(380, 205, 1));
+    cards.push(createCard(380, 495, 1));
+    cards.push(createCard(620, 205, 2));
+    cards.push(createCard(620, 495, 2));
+    cards.push(createCard(860, 205, 3));
+    cards.push(createCard(860, 495, 3));
 
 }
 
@@ -41,8 +47,8 @@ function draw() {
     push();
         textSize(40);
         textAlign(CENTER, CENTER);
-        fill("black");
-        text('MEMORY', width / 2, 40);
+        fill(0,56,47);
+        text('MEMORY', width / 2, 50);
     pop();
 
     for (let card of cards){
@@ -81,13 +87,11 @@ function drawCard(card) {
         } else {
             fill(0,56,47);
         }
-        rect(card.x, card.y, card.size, card.size, 20);
+        rect(card.x, card.y, card.size, card.size, 52);
 
         if (card.faceUp) {
-            fill("black");
-            textSize(60);
-            textAlign(CENTER, CENTER);
-            text(card.value, card.x, card.y);
+            imageMode(CENTER);
+            image(images[card.value], card.x, card.y, card.size, card.size);
         }
 
     pop();
