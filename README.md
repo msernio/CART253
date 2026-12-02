@@ -37,5 +37,7 @@ This site will serve as an accessible hub, designed to store and showcase all of
 > - [2 ARRAYS](TOPICS/PROTOTYPING/Arrays_Prototypes/arrays_p2/)
 > - [3 ARRAYS](TOPICS/PROTOTYPING/Arrays_Prototypes/arrays_p3/)
 
+> - [FINAL PROJECT](FINAL-PROJECT/FINAL/)
+
 
 
