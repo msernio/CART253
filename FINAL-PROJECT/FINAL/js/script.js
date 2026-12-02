@@ -36,7 +36,7 @@ function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
-    background(255, 174, 0);
+    background(94, 179, 150);
 
     push();
         textSize(40);
@@ -46,8 +46,11 @@ function draw() {
     pop();
 
     for (let card of cards){
+    if (!card.matched) {
         drawCard(card);
     }
+
+}
 
 }
 
@@ -76,9 +79,9 @@ function drawCard(card) {
         if (card.faceUp) {
             fill("white");
         } else {
-            fill("aqua");
+            fill(0,56,47);
         }
-        rect(card.x, card.y, card.size, card.height);
+        rect(card.x, card.y, card.size, card.size, 20);
 
         if (card.faceUp) {
             fill("black");
@@ -120,16 +123,16 @@ function mousePressed() {
 }
 
 function checkPair() {
+    locked = true;
+
     if (firstCard.value === secondCard.value) {
-        firstCard.matched = true;
-        secondCard.matched = true;
-        resetCards();
+        setTimeout(hideMatch, 800);
     }
     else {
-        locked = true;
         setTimeout(flipBack, 1000);
     }
 }
+
 
 function flipBack() {
     firstCard.faceUp = false;
@@ -141,5 +144,12 @@ function flipBack() {
 function resetCards() {
     firstCard = null;
     secondCard = null;
+}
+
+function hideMatch() {
+    firstCard.matched = true;
+    secondCard.matched = true;
+    locked = false;
+    resetCards();
 }
 
