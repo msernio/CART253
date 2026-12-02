@@ -37,6 +37,7 @@ function draw() {
     for (let card of cards){
         drawCard(card);
     }
+
 }
 
 
@@ -59,23 +60,37 @@ function createCard(x, y, value) {
 
 function drawCard(card) {
     push();
-        fill("grey");
         rectMode(CENTER);
+        if (card.faceUp) {
+            fill("white");
+        } else {
+            fill("grey");
+        }
         rect(card.x, card.y, card.size, card.height);
+
+        if (card.faceUp) {
+            fill("black");
+            textSize(60);
+            textAlign(CENTER, CENTER);
+            text(card.value, card.x, card.y);
+        }
+
     pop();
+
 }
 
 function isInsideCard(card) {
-    let left = card.x - card.w / 2;
-    let right = card.x + card.w / 2;
-    let top = card.y - card.h / 2;
-    let bottom = card.y + card.h / 2;
+    let left = card.x - card.size / 2;
+    let right = card.x + card.size / 2;
+    let top = card.y - card.height / 2;
+    let bottom = card.y + card.height / 2;
     return (mouseX > left && mouseX < right && mouseY > top && mouseY < bottom);
 }
 
 function mousePressed() {
-    for (let card of cards)
+    for (let card of cards) {
         if (isInsideCard(card) && !card.faceUp) {
             card.faceUp = true;
         }
     }
+}
