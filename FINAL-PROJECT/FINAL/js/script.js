@@ -10,12 +10,16 @@
 
 let cards = [];
 
+let firstCard = null;
+let secondCard = null;
+let locked = false;
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 function setup() {
     createCanvas(1000, 700);
-
+  
     cards.push(createCard(140, 205, "A"));
     cards.push(createCard(140, 495, "A"));
     cards.push(createCard(380, 205, "B"));
@@ -33,6 +37,13 @@ function setup() {
 */
 function draw() {
     background(255, 174, 0);
+
+    push();
+        textSize(40);
+        textAlign(CENTER, CENTER);
+        fill("black");
+        text('MEMORY', width / 2, 40);
+    pop();
 
     for (let card of cards){
         drawCard(card);
@@ -60,11 +71,12 @@ function createCard(x, y, value) {
 
 function drawCard(card) {
     push();
+        noStroke();
         rectMode(CENTER);
         if (card.faceUp) {
             fill("white");
         } else {
-            fill("grey");
+            fill("aqua");
         }
         rect(card.x, card.y, card.size, card.height);
 
@@ -88,9 +100,46 @@ function isInsideCard(card) {
 }
 
 function mousePressed() {
+
+    if(locked) {
+        return;
+    }
     for (let card of cards) {
         if (isInsideCard(card) && !card.faceUp) {
             card.faceUp = true;
-        }
+        
+            if (firstCard === null) {
+                firstCard = card;
+            } 
+            else {
+                secondCard = card 
+                checkPair();
+            }
+        } 
     }
 }
+
+function checkPair() {
+    if (firstCard.value === secondCard.value) {
+        firstCard.matched = true;
+        secondCard.matched = true;
+        resetCards();
+    }
+    else {
+        locked = true;
+        setTimeout(flipBack, 1000);
+    }
+}
+
+function flipBack() {
+    firstCard.faceUp = false;
+    secondCard.faceUp = false;
+    locked = false;
+    resetCards();   
+}
+
+function resetCards() {
+    firstCard = null;
+    secondCard = null;
+}
+
