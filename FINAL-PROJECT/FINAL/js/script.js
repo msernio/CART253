@@ -15,10 +15,15 @@ let cards = [];
 */
 function setup() {
     createCanvas(1000, 700);
-    background(255, 174, 0);
 
-    cards.push(createCard(100, 100, "A"));
-    cards.push(createCard(200, 100, "B"));
+    cards.push(createCard(140, 205, "A"));
+    cards.push(createCard(140, 495, "A"));
+    cards.push(createCard(380, 205, "B"));
+    cards.push(createCard(380, 495, "B"));
+    cards.push(createCard(620, 205, "C"));
+    cards.push(createCard(620, 495, "C"));
+    cards.push(createCard(860, 205, "D"));
+    cards.push(createCard(860, 495, "D"));
 
 }
 
@@ -27,9 +32,12 @@ function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
+    background(255, 174, 0);
 
+    for (let card of cards){
+        drawCard(card);
+    }
 }
-
 
 
 
@@ -37,7 +45,8 @@ function createCard(x, y, value) {
     let newCard = {
         x: x,
         y: y,
-        size: 80,
+        size: 200,
+        height: 250,
         value: value,
         faceUp: false,
         matched: false
@@ -49,8 +58,7 @@ function createCard(x, y, value) {
 function drawCard(card) {
     push();
         fill("grey");
-        rect(card.x, card.y, card.size, card.size);
+        rectMode(CENTER);
+        rect(card.x, card.y, card.size, card.height);
     pop();
 }
-
-
