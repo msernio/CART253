@@ -15,16 +15,19 @@ let firstCard = null;
 let secondCard = null;
 let locked = false;
 
+let shaking = false;
+
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 async function setup() {
     createCanvas(1000, 700);
 
-    images.push(await loadImage("assets/images/Fire_2.svg"));
-    images.push(await loadImage("assets/images/Rain_2.svg"));
-    images.push(await loadImage("assets/images/Wave_2.svg"));
-    images.push(await loadImage("assets/images/Wind_2.svg"));
+    images.push(await loadImage("assets/images/Fire_2.png"));
+    images.push(await loadImage("assets/images/Rain_2.png"));
+    images.push(await loadImage("assets/images/Wave_2.png"));
+    images.push(await loadImage("assets/images/Wind_2.png"));
 
     cards.push(createCard(140, 205, 0));
     cards.push(createCard(140, 495, 0));
@@ -34,6 +37,8 @@ async function setup() {
     cards.push(createCard(620, 495, 2));
     cards.push(createCard(860, 205, 3));
     cards.push(createCard(860, 495, 3));
+
+    shuffleCards();
 
 }
 
@@ -79,6 +84,14 @@ function createCard(x, y, value) {
 
 
 function drawCard(card) {
+
+
+        let shakeX = 0;
+        if (shaking && (card === firstCard || card === secondCard)) {
+        shakeX = random(-6, 6);
+         }
+
+
     push();
         noStroke();
         rectMode(CENTER);
@@ -87,13 +100,13 @@ function drawCard(card) {
         } else {
             fill(0,56,47);
         }
-        rect(card.x, card.y, card.size, card.size, 52);
+        rect(card.x + shakeX, card.y, card.size, card.size, 52);
 
         if (card.faceUp) {
             imageMode(CENTER);
-            image(images[card.value], card.x, card.y, card.size, card.size);
+            image(images[card.value], card.x + shakeX, card.y, card.size, card.size);
         }
-
+        
     pop();
 
 }
@@ -133,7 +146,9 @@ function checkPair() {
         setTimeout(hideMatch, 800);
     }
     else {
-        setTimeout(flipBack, 1000);
+    shaking = true;
+    setTimeout(stopShake, 200);
+    setTimeout(flipBack, 1000);
     }
 }
 
@@ -156,4 +171,29 @@ function hideMatch() {
     locked = false;
     resetCards();
 }
+
+function shuffleJars() {
+    for (let i = 0; i < jars.length; i++) {
+        let j = floor(random(jars.length));   // a random position
+
+        let temp = jars[i].colour;
+        jars[i].colour = jars[j].colour;
+        jars[j].colour = temp;
+    }
+}
+
+function shuffleCards() {
+    for (let i = 0; i < cards.length; i++) {
+        let p = floor(random(cards.length));   // a random position
+
+        let temp = cards[i].value;
+        cards[i].value = cards[p].value;
+        cards[p].value = temp;
+    }
+}
+
+function stopShake() {
+    shaking = false;
+}
+
 
