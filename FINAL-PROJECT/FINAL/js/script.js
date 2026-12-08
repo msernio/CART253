@@ -16,6 +16,8 @@ let secondCard = null;
 let locked = false;
 
 let shaking = false;
+let matching = false;
+
 
 
 /**
@@ -48,6 +50,7 @@ async function setup() {
 */
 function draw() {
     background(94, 179, 150);
+    bgChange();
 
     push();
         textSize(40);
@@ -84,8 +87,6 @@ function createCard(x, y, value) {
 
 
 function drawCard(card) {
-
-
         let shakeX = 0;
         if (shaking && (card === firstCard || card === secondCard)) {
         shakeX = random(-6, 6);
@@ -144,6 +145,7 @@ function checkPair() {
 
     if (firstCard.value === secondCard.value) {
         setTimeout(hideMatch, 800);
+        matching = true;
     }
     else {
     shaking = true;
@@ -169,18 +171,10 @@ function hideMatch() {
     firstCard.matched = true;
     secondCard.matched = true;
     locked = false;
+    matching = false;
     resetCards();
 }
 
-function shuffleJars() {
-    for (let i = 0; i < jars.length; i++) {
-        let j = floor(random(jars.length));   // a random position
-
-        let temp = jars[i].colour;
-        jars[i].colour = jars[j].colour;
-        jars[j].colour = temp;
-    }
-}
 
 function shuffleCards() {
     for (let i = 0; i < cards.length; i++) {
@@ -197,3 +191,13 @@ function stopShake() {
 }
 
 
+
+function bgChange() {
+    if (shaking === true) {
+        background(255, 0, 0);
+    }
+    else if (matching === true) {
+        background(0, 254, 170);
+    }
+
+}
