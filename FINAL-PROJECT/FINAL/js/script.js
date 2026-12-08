@@ -1,5 +1,5 @@
 /**
- * MEMORY
+ * ELEMENTS MEMORY MATCH
  * Mark Sernio
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
@@ -53,10 +53,19 @@ function draw() {
     bgChange();
 
     push();
+        textFont('Trebuchet MS');
         textSize(40);
         textAlign(CENTER, CENTER);
         fill(0,56,47);
-        text('MEMORY', width / 2, 50);
+        text('ELEMENTS MEMORY MATCH', width / 2, 50);
+    pop();
+
+    push();
+        textFont('Trebuchet MS');
+        textSize(20);
+        textAlign(CENTER, CENTER);
+        fill(255,255,255);
+        text('Match a pair of Elements to clear the board!', width / 2, 650);
     pop();
 
     for (let card of cards){
