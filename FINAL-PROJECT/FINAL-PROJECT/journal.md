@@ -12,9 +12,9 @@ Once I got my idea and fleshed out a rough of idea of what I thought the code wo
 
 Other than a brainstorm, some research and looking back through previous works, that was basically everything I focused on this week. I’m really happy with what I’ve landed on and think it could turn out really good. Going into next week i’ll do some practices on the stuff we've learnt and hopefully make a start on coding!
 
-![Image of sketchbook Brainstorm](FINAL-PROJECT/FINAL/assets/images/W1)
+![Image of sketchbook Brainstorm](assets/images/W1)
 
-![Image of Icons from Preivous Assignment](FINAL-PROJECT/FINAL/assets/images/W1)
+![Image of Icons from Preivous Assignment](assets/images/W1)
 [View my Digital Media Studio icon project](https://msernio.github.io/dms1_A2_Mark/)
 
 ### WEDNESDAY | NOVEMBER 25, 2026
@@ -31,7 +31,7 @@ Going into next week, it will only be busier with my workload as I am going away
 
 Although broad, this should help give me a clear indication of what needs to be done. I usually prefer to break it down into actual itemeised things to be done, such as, create canvas, make array, build card draw function, etc, but because I don't know exactly what ill need in the code yet, I will develop that once I've started. 
 
-![Image of W3Schools Excersise](FINAL-PROJECT/FINAL-PROJECT/assets/images/W2)
+![Image of W3Schools Excersise](/assets/images/W2)
 
 
 ### WEDNESDAY | DECEMBER 2, 2026
@@ -47,7 +47,7 @@ The part I struggled with the most was creating the function to compare 2 select
 Finally, I made my presentation slides. Writing out the genesis, practice and analysis parts all of which consisted of the above plus more. Going into next week, I want to add some feedback to the game so it feels more alive and polished. The features I want to add are a shuffle so the pairs aren't side by side, a shake when you get a pair wrong, as well as a responsive background that flashes a colour depending on if the pair is right or wrong. 
 
 [Screenshot: the grid of cards with one pair flipped. Caption: first working version with the flip and match logic.]
-![First working version with the flip and match logic](FINAL-PROJECT/FINAL-PROJECT/assets/images/W3)
+![First working version with the flip and match logic](assets/images/W3)
 
 
 ### WEDNESDAY | DECEMBER 9, 2026
@@ -64,9 +64,9 @@ Once these were done, I was much happier with what I had going. I did have to ma
 
 Looking back at the whole project and this semester, I really enjoyed this class and learning p5.js. I think my biggest takeaway was how much you can actually build from small pieces, and although I struggled at many points, I learnt a lot which I will take with me going forward. I came into this with JS being pretty new to me, so my goal was really showcase all the stuff I ad learnt, and I feel I have done that in this prototype and throughout the semester.
 
-![Background Feedback for a wrong pair](FINAL-PROJECT/FINAL-PROJECT/assets/images/W4_1)
-![Background Feedback for a correct pair](FINAL-PROJECT/FINAL-PROJECT/assets/images/W4_2)
-![Final Look of Mini Game](FINAL-PROJECT/FINAL/assets/images/W4_3)
+![Background Feedback for a wrong pair](assets/images/W4_1)
+![Background Feedback for a correct pair](assets/images/W4_2)
+![Final Look of Mini Game](assets/images/W4_3)
 
 
 

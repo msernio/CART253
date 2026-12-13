@@ -5,7 +5,7 @@ Mark Sernio
 [View this project online](FINAL-PROJECT/FINAL-PROJECT/)
 
 
-[Final Project Reflections](FINAL-PROJECT/FINAL-PROJECT/journal.md)
+[Final Project Reflections](journal.md)
 
 ## Description
 
