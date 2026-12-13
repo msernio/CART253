@@ -2,7 +2,7 @@
 
 Mark Sernio
 
-[View this project online](FINAL-PROJECT/FINAL-PROJECT/)
+[Final Project](https://msernio.github.io/CART253/FINAL-PROJECT/FINAL-PROJECT/)
 
 
 [Final Project Reflections](journal.md)
