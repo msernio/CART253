@@ -14,7 +14,7 @@ Other than a brainstorm, some research and looking back through previous works, 
 
 ![Image of sketchbook Brainstorm](assets/images/W1.png)
 
-![Image of Icons from Preivous Assignment](assets/images/W1.png)
+![Image of Icons from Preivous Assignment](assets/images/W1_2.png)
 [View my Digital Media Studio icon project](https://msernio.github.io/dms1_A2_Mark/)
 
 ### WEDNESDAY | NOVEMBER 25, 2026
