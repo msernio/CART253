@@ -4,6 +4,8 @@ Mark Sernio
 
 [View this project online](FINAL-PROJECT/FINAL/)
 
+[Final Project Reflections](journal.md)
+
 ## Description
 
 This is a memory card game. Basically eight face-down cards hide four pairs of elemental
