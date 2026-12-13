@@ -2,16 +2,17 @@
 
 Mark Sernio
 
-[View this project online](FINAL-PROJECT/FINAL/)
+[View this project online](FINAL-PROJECT/FINAL-PROJECT/)
 
-[Final Project Reflections](journal.md)
+
+[Final Project Reflections](FINAL-PROJECT/FINAL-PROJECT/journal.md)
 
 ## Description
 
 This is a memory card game. Basically eight face-down cards hide four pairs of elemental
 icons (Fire, Rain, Wave/Water and Wind/Air). The user needs to click two cards to flip them. If they
 match, the background flashes green and the pair disappears. If they don't, the cards shake, the 
-background flashes red, and they flip back.he aim is to clear the board by matching every pair.
+background flashes red, and they flip back. The aim is to clear the board by matching every pair.
  
 
 ## Attribution
